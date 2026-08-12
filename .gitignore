@@ -6,6 +6,7 @@
 logs/
 plugins/
 config/
+data/
 
 # python
 __pycache__/
