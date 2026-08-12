@@ -1,0 +1,18 @@
+# environment
+.env
+*.env
+
+# Airflow-managed dirs
+logs/
+plugins/
+config/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+
+# just in case
+*.pem
+*.key
+credentials*.json
