@@ -120,6 +120,20 @@ services:
       start_period: 30s
     restart: always
 
+  telegram-bot:
+    build: .
+    command: python /opt/airflow/dags/bot.py
+    env_file:
+      - ${ENV_FILE_PATH:-.env}
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+    volumes:
+      - ${AIRFLOW_PROJ_DIR:-.}/dags:/opt/airflow/dags
+    depends_on:
+      - postgres
+    restart: always
+
   airflow-apiserver:
     <<: *airflow-common
     command: api-server
